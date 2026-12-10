@@ -40,7 +40,6 @@ customer_id,
 min(sale_date) as first_date
 from sales
 group by 1
-having count(*)>1
 )
 
 select
