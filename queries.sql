@@ -105,15 +105,28 @@ with sp_of as (
         as rn
         --нумеруем покупки покупателей по дате
     from sales as s
-    left join customers as c --джойним эту таблицу для имен клиентов
+    left join customers as c --таблица с именами клиентов
         on s.customer_id = c.customer_id
     left join employees as e
-        --джойним эту таблицу для имен продавцов
+        --таблица с именами продавцов
         on s.sales_person_id = e.employee_id
-    left join products as p  --джойним эту таблицу для цен
+    left join products as p  --таблица с ценами
         on s.product_id = p.product_id
-    order by 1 --сортируем по id покупателей
+    order by 1 --сортировка по id покупателей
 )
+
+
+--7 отчет avg_daily_income_by_month
+select
+to_char(s.sale_date, 'month') as month,
+round(sum(price*quantity),2) as income, --суммарная выручка за месяц
+count(distinct sale_date) as days, --кол-во уникальных дней с продажами
+round(sum(price*quantity)/count(distinct sale_date),2) as avg_day_income --среднедневная выручка
+from sales s
+left join products p --таблица с ценами
+  using (product_id)
+group by 1
+order by min(sale_date) --сортировка по дат
 
 --выводим имена покупателей, дату покупки и имя продавца
 select
