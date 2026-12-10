@@ -114,7 +114,13 @@ with sp_of as (
         on s.product_id = p.product_id
     order by 1 --сортировка по id покупателей
 )
-
+--выводим имена покупателей, дату покупки и имя продавца
+select
+    sp_of.customer,
+    sp_of.sale_date,
+    sp_of.seller
+from sp_of
+where sp_of.rn = 1 and sp_of.price = 0;
 
 --7 отчет avg_daily_income_by_month
 select
@@ -127,11 +133,3 @@ left join products p --таблица с ценами
   using (product_id)
 group by 1
 order by min(sale_date) --сортировка по дат
-
---выводим имена покупателей, дату покупки и имя продавца
-select
-    sp_of.customer,
-    sp_of.sale_date,
-    sp_of.seller
-from sp_of
-where sp_of.rn = 1 and sp_of.price = 0;
