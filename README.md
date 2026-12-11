@@ -32,7 +32,7 @@
 
 - [SQL-запросы](queries.sql)
 - [Презентация с результатами](presentation.pdf)
-- **Дополнительные данные**: файлы [top_10_popular_products.csv](CSVs/top_10_popular_products.csv) и [top_10_profitable_products.csv](CSVs/top_10_profitable_products.csv) содержат результаты анализа популярных и доходных товаров. Эти показатели не были включены в итоговую презентацию.
+- **Дополнительные данные**: файлы [top_10_popular_products.csv](CSVs/top_10_popular_products.csv) и [top_10_profitable_products.csv](CSVs/top_10_profitable_products.csv) содержат результаты анализа популярных и доходных товаров в Google Sheets. Эти показатели не были включены в итоговую презентацию.
 
 ### Особенности данных
 - По условиям учебного проекта таблица [customers](images/database_diagram.png) содержит данные о покупателях магазина. Анализ возрастных категорий проводится для этой совокупности клиентов.
