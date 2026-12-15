@@ -21,7 +21,7 @@ group by 1,2
 having count(*) filter (where p.price = 0) > 0
 and count(*) filter (where p.price > 0) > 0
 order by 3 desc, 4 desc;
-
+-- результат 0 строк
 
 -- 2. проверка наличия нескольких продавцов у одного клиента в один день
 with min_dates as (
