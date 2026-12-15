@@ -44,3 +44,4 @@ left join products p
 group by 1,2
 having count(*) filter (where p.price = 0) > 0 and count(distinct s.sales_person_id) > 1
 order by 3 desc, 4 desc;
+-- результат 0 строк
