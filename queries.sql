@@ -20,7 +20,7 @@ with sales2 as (
         --склеиваем имя и фамилию продавцов
         concat(e.first_name, ' ', e.last_name) as seller,
         --считаем среднюю выручку за сделку каждого продавца
-        floor(avg(p.price * s.quantity)) as average_income
+        avg(p.price * s.quantity) as average_income
     from sales as s
     left join employees as e
         --из этой таблицы берем имена и фамилии продавцов
@@ -30,10 +30,11 @@ with sales2 as (
     group by 1 --группировка по продавцам
 )
 
-select *
+select
+    seller,
+    floor(average_income) as average_income
 from sales2
---сортируем по ср. выручке за сделку меньше чем ср. выручка по всем продавцам
-where average_income < (select avg(average_income) from sales2)
+where average_income < (select avg(average_income) from sales2) --фильтруем по ср. выручке за сделку меньше чем ср. выручка по всем продавцам
 order by 2; --сортируем по ср. выручке по возрастанию
 
 -- 3 отчет day_of_the_week_income
@@ -53,16 +54,14 @@ with sales3 as (
     left join products as p
         on s.product_id = p.product_id  --а из этой берем цены товаров
     group by 1, 2, 4
-    order by 4, 1 --сортируем по порядковому номеру дня недели и продавцу
 )
 
 select
     seller,
     day_of_week,
-    income --используем CTE для того, чтобы отсортировать таблицу
-    --по порядковому номеру дня недели, но не отображать этот столбец
+    income
 from sales3
-order by num_week, seller; --доп. сортировка для точности
+order by num_week, seller; --сортируем по порядковому номеру дня недели(CTE, чтобы не отображать его) и продавцу
 
 -- 4 отчет age_groups
 select
@@ -127,9 +126,9 @@ select
 to_char(s.sale_date, 'month') as month,
 round(sum(price*quantity),2) as income, --суммарная выручка за месяц
 count(distinct sale_date) as days, --кол-во уникальных дней с продажами
-round(sum(price*quantity)/count(distinct sale_date),2) as avg_day_income --среднедневная выручка
+round(sum(price*quantity)/count(distinct sale_date),2) as avg_day_income --средняя выручка за день с продажами
 from sales s
 left join products p --таблица с ценами
   using (product_id)
 group by 1
-order by min(sale_date) --сортировка по дат
+order by min(sale_date); --сортировка по дате
