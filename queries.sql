@@ -34,16 +34,15 @@ select
     seller,
     floor(average_income) as average_income
 from sales2
-where average_income < (select avg(average_income) from sales2) --фильтруем по ср. выручке за сделку меньше чем ср. выручка по всем продавцам
+where average_income < (select avg(average_income) from sales2) --фильтруем по ср. выручке за сделку меньше,
+-- чем ср. арифметическое ср. выручек всех продавцов
 order by 2; --сортируем по ср. выручке по возрастанию
 
 -- 3 отчет day_of_the_week_income
 with sales3 as (
     select
-        --склеиваем имя и фамилию продавцов
-        concat(e.first_name || ' ' || e.last_name) as seller,
-        --из даты берем название дня недели
-        to_char(s.sale_date, 'day') as day_of_week,
+        concat(e.first_name || ' ' || e.last_name) as seller, --склеиваем имя и фамилию продавцов
+        to_char(s.sale_date, 'day') as day_of_week,--из даты берем название дня недели
         floor(sum(p.price * s.quantity)) as income, --считаем выручку
         extract(isodow from s.sale_date) as num_week
     --получаем номер дня недели: понедельник - 1, воскресенье - 7
